@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antikythera machine</title>
+<meta name="claude:search" content="A working 3D model of the Antikythera mechanism, the ancient Greek astronomical computer. You find it corroded on the sea floor, turn the crank to restore it, then take a guided tour or explore short chapters, predict eclipses, wind it to your birthday to compare it with the real sky, and take all its gears apart. Bronze gears on deep Aegean blue; an interactive explainer and simulator.">
+<meta name="description" content="A working 3D model of the Antikythera mechanism. Restore it from the sea floor, predict eclipses, and wind it to your birthday.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23062436'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e0a35a' stroke-width='5' stroke-dasharray='2.6 2.1'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23e0a35a' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Neohellenic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The machine in three dimensions. Drag to look around; drag the handle or a gear to turn it."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<main id="panel">
+  <h1 id="title">Antikythera</h1>
+  <div id="text"><p>In 1901, sponge divers searching a Roman wreck off this Greek island brought up a lump of bronze. A year later, someone noticed it had gear teeth.</p><p>It is often called the oldest known computer. Turn the crank to take back two thousand years.</p></div>
+  <div id="live"></div>
+  <div id="prog" aria-hidden="true"><i></i></div>
+  <nav id="nav" aria-label="Chapters">
+    <button id="prev" type="button" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" type="button"><span id="nextText">Restore it</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="tour" type="button">Take the guided tour</button>
+    <button id="hold" type="button">Pause</button>
+    <div id="dots"></div>
+  </nav>
+</main>
+
+<div id="tools">
+  <button id="tour2" type="button">Guided tour</button>
+  <button id="apart" type="button">Take it apart</button>
+  <button id="sound" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15 9a4.2 4.2 0 010 6M17.6 6.4a8 8 0 010 11.2"/><path class="mute" d="M15.5 9.5l5 5m0-5l-5 5"/></svg></button>
+</div>
+
+<div id="zoom"><button id="zin" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+<button id="whole" type="button">Back to the full view</button>
+
+<aside id="card" aria-live="polite" hidden></aside>
+
+<footer id="time">
+  <div id="date" aria-live="off">1901</div>
+  <div id="wheel" role="slider" tabindex="0" aria-label="Crank: drag sideways or use the arrow keys to move through time" aria-valuemin="-205" aria-valuemax="4000" aria-valuenow="-205"><canvas id="teeth"></canvas></div>
+  <button id="play" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="go" d="M8 5.5v13l10.5-6.5z"/><path class="hold" d="M8 5.5v13M16 5.5v13"/></svg><span>Run</span></button>
+</footer>
+<div id="hint">Drag in circles, scroll, or hold the right arrow key</div>
+<div id="veil"><p>Raising the wreck…</p><i></i></div>
+
+<script>addEventListener("error",e=>{const v=document.querySelector("#veil:not(.off) p");if(v&&(e.target.tagName==="SCRIPT"||e.error))v.textContent="The 3D library could not be loaded. Check the connection and reload the page."},true)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

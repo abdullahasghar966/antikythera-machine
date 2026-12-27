@@ -1,0 +1,8 @@
+{
+  "name": "antikythera-machine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A working 3D model of the Antikythera mechanism",
+  "scripts": { "test": "node test/train.test.mjs && node test/sky.test.mjs && node test/layout.test.mjs && node test/evidence.test.mjs" }
+}
