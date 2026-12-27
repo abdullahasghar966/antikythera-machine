@@ -385,7 +385,7 @@ async function boot() {
     still0 = stillN = 0;
     machine.explode(ex); machine.cull(shared.uReach.value < 330 ? 0 : Math.cos(cam.yaw * Math.PI / 180) > 0 ? 1 : -1); machine.settle(dt); const st = machine.pose(y); machine.lightCell(cellMonth, machine.cellShown); if (c.sky) { const j = toJD(y) + S.deltaT(toJD(y)); machine.setSky(S.sun(j), S.moon(j)); } if (Math.abs(ts - liveT) > 45) { live(st); liveT = ts; }
     const Y = cam.yaw * Math.PI / 180; world.resize(innerWidth, innerHeight, quality); viewW = innerWidth; viewH = innerHeight; aimCamera();
-    world.setDay(world.day, ease(.25, -.25, Math.cos(Y))); const W = innerWidth, H = innerHeight, near = chapter().view.dist * fit(chapter()) * .6; const moved = world.aim(raised < 1 ? spot.set(0, 0, 0) : cam.at, raised < 1 ? 900 : cam.dist); document.body.classList.toggle('close', ch > 0 && raised >= 1 && goal.dist < near && !tour.on);
+    world.setDay(world.day, ease(.25, -.25, Math.cos(Y))); const W = innerWidth, H = innerHeight, near = chapter().view.dist * fit(chapter()) * .6; const moved = world.aim(raised < 1 ? spot.set(0, 0, 0) : aimAt(), raised < 1 ? 900 : cam.dist); document.body.classList.toggle('close', ch > 0 && raised >= 1 && goal.dist < near && !tour.on);
     // shadows only change when something moves; on modest hardware, every other frame will do
     const sk = [moved, y, ex, raised, fading, c.id, Math.round(Math.cos(Y) * 12)].join(); odd ^= 1; if ((sk !== shadeKey || fading || moved) && (odd || tier > 1 || stepping || moved)) { shadeKey = sk; world.shadows(); }
     world.render(); labels(W, H);
@@ -393,9 +393,13 @@ async function boot() {
     if (document.visibilityState === 'visible' && raw < .2 && !stepping) { fps = lerp(fps || 60, 1 / raw, .06); if (raw > .0245) { slowN++; fastN = 0; } else { fastN++; slowN = Math.max(0, slowN - .5); } if (slowN > 14 && quality > .85) { quality = Math.max(.85, quality * .86); slowN = 0; if (quality < Q0 * .8) world.setShadow(2048); } else if (fastN > 420 && quality < Q0 && raw < .0175) { quality = Math.min(Q0, quality * 1.08); fastN = 0; } }
   }
   let viewW = 0, viewH = 0;
+  // Each chapter aims at its own dial. Zooming out from it slides the aim to the middle of
+  // the machine, a touch high so the case clears the time bar, until all of it is in view.
+  const aimed = new THREE.Vector3(), MIDDLE = new THREE.Vector3(0, -8, 0);
+  function aimAt() { aimed.copy(cam.at); if (ch && raised >= 1) aimed.lerp(MIDDLE, ease(1.04, 1.75, cam.dist / (chapter().view.dist * fit(chapter())))); return aimed; }
   function aimCamera(j, ratio = 1) {
     const Y = cam.yaw * Math.PI / 180, P = cam.pitch * Math.PI / 180, C = world.camera, W = innerWidth, H = innerHeight, k = 1 - ease(.75, .4, cam.dist / (chapter().view.dist * fit(chapter()))); // centre the subject as you close in
-    C.position.set(Math.sin(Y) * Math.cos(P), Math.sin(P), Math.cos(Y) * Math.cos(P)).multiplyScalar(cam.dist).add(cam.at); C.position.y = Math.max(C.position.y, -160); C.lookAt(cam.at); C.near = clamp(cam.dist * .12, 4, 40);
+    C.position.set(Math.sin(Y) * Math.cos(P), Math.sin(P), Math.cos(Y) * Math.cos(P)).multiplyScalar(cam.dist).add(aimAt()); C.position.y = Math.max(C.position.y, -160); C.lookAt(aimed); C.near = clamp(cam.dist * .12, 4, 40);
     const x = portrait() ? 0 : -W * (chapter().explore ? .145 : .19) * (ch ? k : 1), z = portrait() ? H * .215 : H * .02; C.setViewOffset(W, H, x + (j ? j[0] / ratio : 0), z + (j ? j[1] / ratio : 0), W, H); C.updateProjectionMatrix();
   }
   const yearBack = q => { const Y = Math.round(lerp(1901, -204, ease(.0, 1, q))); return S.yearName(Y > 0 ? Y : Y - 0); };
